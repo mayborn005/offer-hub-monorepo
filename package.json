@@ -7,10 +7,10 @@
   ],
   "scripts": {
     "predev": "node mcp/scripts/sync-shared.mjs",
-    "dev": "next dev",
+    "dev": "node init && next dev",
     "prebuild": "node mcp/scripts/sync-shared.mjs && npx tsx scripts/generate-docs-index.ts",
-    "build": "next build",
-    "start": "next start",
+    "build": "node init && next build",
+    "start": "node init && next start",
     "lint": "next lint",
     "lint:classes": "node scripts/check-undefined-utility-classes.js",
     "test": "vitest run",
@@ -20,7 +20,8 @@
     "test:e2e:ui": "playwright test --ui",
     "generate:openapi": "npx tsx scripts/generate-openapi.ts",
     "validate:openapi": "npx tsx scripts/generate-openapi.ts --check",
-    "docs:index": "npx tsx scripts/generate-docs-index.ts"
+    "docs:index": "npx tsx scripts/generate-docs-index.ts",
+    "diagrams": "python scripts/diagrams/generate_all.py"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.97.0",
