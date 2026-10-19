@@ -14,6 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import order_state_machine  # noqa: E402  (must follow the sys.path insert above)
 
+import utils.transport
+import utils.session
 DIAGRAM_MODULES = [order_state_machine]
 
 
